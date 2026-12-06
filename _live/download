@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Downloads - Trellis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-responsive.min.css" rel="stylesheet">
+  <style>
+    body { padding-top: 60px; padding-bottom: 40px; background: #fafafa; color: #333; }
+
+    .navbar .brand { color: #1cd85c; letter-spacing: 1px; font-weight: light; }
+    .navbar .brand:hover { color: #1cd85c; letter-spacing: 1px; font-weight: light; }
+
+    .main-content { min-height: 20px; padding: 19px; margin-top: 20px; margin-bottom: 20px;
+                     background-color: #fff; border: 1px solid #e5e5e5; border-radius: 4px;
+                     box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .video-thumb { width: 80px; height: 80px; object-fit: cover; border-radius: 3px;
+                   background: #222; display: block; }
+    .video-thumb-placeholder { width: 80px; height: 80px; background: #222; border-radius: 3px;
+                                display: flex; align-items: center; justify-content: center; }
+    .table td { vertical-align: middle !important; }
+    footer { margin-top: 40px; color: #999; font-size: 12px; text-align: center; }
+
+    .thumbnail { position: relative; transition: box-shadow .15s ease, border-color .15s ease; margin-bottom: 4px; }
+    .thumbnail:hover { border-color: #03bc3e; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+    .pick-badge { position: absolute; top: 6px; left: 6px; z-index: 2; }
+    .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+               overflow: hidden; text-overflow: ellipsis; max-height: 3.6em; line-height: 1.2em; }
+   .post p { margin-bottom: 4px; padding-bottom: 0;}
+   .copypaste { font-size: 1.5em }
+    ul.thumbnails::before,
+    ul.thumbnails::after {
+        display: none !important;
+        content: none !important;
+    }
+    ul.thumbnails {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+        margin-left: 0 !important;
+    }
+    
+    ul.thumbnails > li.vine-col-5 {
+        width: 100% !important;
+        margin: 0 !important;
+        float: none !important;
+        min-width: 0;
+        list-style: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar navbar-fixed-top navbar-inverse">
+  <div class="navbar-inner">
+    <div class="container">
+
+      <!-- Mobile collapse button -->
+      <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </a>
+
+      <a class="brand" href="home.php">Trellis</a>
+
+      <div class="nav-collapse collapse">
+
+        <ul class="nav">
+          <li class="">
+            <a href="home.php">Homepage</a>
+          </li>
+
+          <li class="">
+            <a href="search.php">Search</a>
+          </li>
+
+          <li class="active">
+            <a href="download.php">Downloads</a>
+          </li>
+
+          <li class="">
+            <a href="faq.php">FAQ</a>
+          </li>
+
+          <li class="">
+            <a href="rules.php">Rules</a>
+          </li>
+
+          
+            <li class="">
+              <a href="apply.php">Apply to Join</a>
+            </li>
+
+                  </ul>
+
+
+        
+          <form class="navbar-form pull-right" method="POST" action="account.php">
+            <input type="hidden" name="action" value="login">
+            <input type="hidden" name="redirect_to" value="/web/download.php">
+
+            <input 
+              class="span2 input"
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+            >
+
+            <input 
+              class="span2"
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            >
+
+            <button class="btn btn-primary" type="submit">
+              Login
+            </button>
+          </form>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+
+<style>
+.r {
+    color: red;
+}
+.g {
+    color: green;
+}
+</style>
+
+<div class="main-content">
+<h2>Downloads</h2>
+<p>Please <b>do not</b> post any files from this page on other stores, archives, etc. without permission.</p>
+</div>
+
+<div class="main-content">
+<h3>iOS</h3>
+
+<hr>
+
+<h4>Disclaimers <small>(Please read!)</small></h4>
+<p>Using a patched iPA along with VineRedirect (VR) could cause it to not work. Use a stock iPA if you (for some reason) don't want to use a version here and want to use VR. Otherwise, uninstall VR and install a patched iPA.</p>
+
+<p>
+  Additionally, installing SSL Kill-Switch to use Vine is NOT advised since it makes <b>all</b> of your traffic use HTTP, making your device <b>very</b> insecure. You should install the
+  <a href="/web/dl/deb/vssld.deb">Vine SSL Pinning Disabler</a>, which will only force HTTP upon the Vine app. This keeps the rest of your traffic HTTPS, therefore keeping your device a little more safe. You can download the Vine SSL Pinning Disabler from our APT repository at
+  <code>http://calvinknt.github.io/trellisapt</code>.
+</p>
+<p>You can easily add our repository to your package manager by tapping one of these buttons:<br /><a class="btn btn-primary" href="cydia://url/add/?url=https://calvinknt.github.io/trellisapt">Add to Cydia</a> <a class="btn btn-primary" href="sileo://source/https://calvinknt.github.io/trellisapt">Add to Sileo</a> <a class="btn btn-primary" href="zbra://sources/add/https://calvinknt.github.io/trellisapt">Add to Zebra</a></p>
+
+
+<p>You only need to install the SSL Pinning Disabler on versions 1.4.x and up. 2.x.x is inconsistent with SSL pinning being disabled, so use a different version if you're having issues.</p>
+
+<hr>
+
+<div class="alert alert-info"><b>Heads up!</b> The Vine 5.x.x IPAs have just been fixed to improve compatibility with newer devices. Reinstall Vine using one of the new IPAs here to get this fix!</div>
+
+<h4>Vine 1.0.5 (iOS 5+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-1.0.5-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-1.0.5-Patched.plist">Install</a></h4>
+<h4>Vine 1.0.6 (iOS 5+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-1.0.6-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-1.0.6-Patched.plist">Install</a></h4>
+<h4>Vine 1.1.2 (iOS 5+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-1.1.2-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-1.1.2-Patched.plist">Install</a></h4>
+<h4>Vine 1.3.3 (iOS 5+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-1.3.3-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-1.3.3-Patched.plist">Install</a></h4>
+<h4>Vine 1.3.4 (iOS 5+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-1.3.4-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-1.3.4-Patched.plist">Install</a> <small><b>(Recommended)</b></small></h4>
+<h4>Vine 1.4.5 (iOS 5+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-1.4.5-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-1.4.5-Patched.plist">Install</a></h4>
+<h4>Vine 1.4.8 (iOS 5+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-1.4.8-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-1.4.8-Patched.plist">Install</a></h4>
+<h4>Vine 2.2.1 (iOS 6+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-2.2.1-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-2.2.1-Patched.plist">Install</a></h4>
+<h4>Vine 2.5.1 (iOS 6+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-2.5.1-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-2.5.1-Patched.plist">Install</a></h4>
+<h4>Vine 3.1.5 (iOS 7+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-3.1.5-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-3.1.5-Patched.plist">Install</a></h4></h4>
+<h4>Vine 3.4.3 (iOS 7+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-3.4.3-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-3.4.3-Patched.plist">Install</a></h4>
+<h4>Vine 5.7.0 (iOS 8+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-5.7.0-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-5.7.0-Patched.plist">Install</a></h4>
+<h4>Vine 5.21.0 (iOS 8+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-5.21.0-Patched.ipa">iPA (32bit)</a> <a class="btn btn-mini" href="dl/ipa/Trellis-5.21.0-Patched-64bit.ipa">iPA (64bit)</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-5.21.0-Patched.plist">Install (32bit)</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-5.21.0-Patched-64bit.plist">Install (64bit)</a></h4> 
+<h4>Vine 5.33.0 (iOS 8+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-5.33.0-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-5.33.0-Patched.plist">Install</a> <small><b>(Recommended)</b></small> </h4>
+<h4>Vine 5.41.0 (iOS 9+) &raquo; <a class="btn btn-mini" href="dl/ipa/Trellis-5.41.0-Patched.ipa">iPA</a> <a class="btn btn-mini btn-primary" href="itms-services:///?action=download-manifest&url=https://trls.uk/web/dl/ipa/Trellis-5.41.0-Patched.plist">Install</a></h4>
+<small>Big thanks to <a href="user.php?id=3">Astro15</a> and <a href="user.php?id=128">yakyakjack</a>!</small>
+
+<hr>
+
+<h4>VineRedirect URL: <code>http://apv.cbone.uk</code></h4>
+
+</div>
+
+<div class="main-content">
+<h3>Android</h3>
+
+<h4>Vine 1.3.1 (Android 4.0+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-1.3.1-Patched.apk">APK</a></h4>
+<h4>Vine 1.3.5 (Android 4.0+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-1.3.5-Patched.apk">APK</a></h4>
+<h4>Vine 1.4.1 (Android 4.0+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-1.4.1-Patched.apk">APK</a></h4>
+<h4>Vine 1.4.6 (Android 4.0+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-1.4.6-Patched.apk">APK</a></h4>
+<h4>Vine 2.1.5 (Android 4.0+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-2.1.5-Patched.apk">APK</a> <small><b>(Recommended for Android 4-5)</b></small></h4>
+<h4>Vine 2.5.0 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-2.5.0-Patched.apk">APK</a> <small><b>(Recommended for Android 4-5)</b></small></h4>
+<h4>Vine 3.2.0 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-3.2.0-Patched.apk">APK</a></h4>
+<h4>Vine 3.2.8 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-3.2.8-Patched.apk">APK (ARM32)</a> <a class="btn btn-mini" href="dl/apk/Trellis-3.2.8-Patched-ARM64.apk">APK (ARM64)</a> <small><b>(Recommended)</b></small></h4>
+<h4>Vine 3.3.13 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-3.3.13-Patched.apk">APK</a></h4>
+<h4>Vine 3.3.15 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-3.3.15-Patched.apk">APK</a></h4>
+<h4>Vine 5.02.0 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-5.02.0-Patched.apk">APK</a></h4>
+<h4>Vine 5.36.0 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-5.36.0-Patched.apk">APK</a></h4>
+<h4>Vine 5.50.1 (Android 4.1+) &raquo; <a class="btn btn-mini" href="dl/apk/Trellis-5.50.1-Patched.apk">APK</a></h4>
+<small>Big thanks to <a href="user.php?id=3">Astro15</a> and <a href="user.php?id=45">RandomBlenderGuy</a>!</small>
+
+</div>
+
+<div class="main-content">
+<h3>Windows Phone</h3>
+
+<h4>Vine 2.5.7.0 (WP8.1+) &raquo; <a class="btn btn-mini" href="dl/wp/TrellisVine_Version2.5.7.0.appx" download>APPX</a>  <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/699">LiveStore</a> <small><b>(Recommended)</b></small></h4>
+<h4>Vine 1.1.0.0 (WP8+) &raquo; <a class="btn btn-mini" href="dl/wp/TrellisVine_Version1.1.0.0.xap" download>XAP</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/791">LiveStore</a></h4>
+<h4>VineBeta2 2.5.4.2 (WP8.1+) &raquo; <a class="btn btn-mini" href="dl/wp/TrellisVineBeta2_Version2.5.4.2.appx" download>APPX</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/698">LiveStore</a></h4>
+<h4>VineBeta1 2.5.0.13 (WP8.1+) &raquo; <a class="btn btn-mini" href="dl/wp/TrellisVineBeta_Version2.5.0.13.appx" download>APPX</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/697">LiveStore</a></h4>
+<h4>6sec 3.0.1.0 (WP8+) &raquo; <a class="btn btn-mini" href="dl/wp/Trellis6sec_Version3.0.1.0.xap" download>XAP</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/792">LiveStore</a></h4>
+<small>Big thanks to <a href="user.php?id=7">mralozai</a> & <a href="user.php?id=12">migbrunluz</a>!</small>
+
+</div>
+
+<div class="main-content">
+<h3>Windows PC</h3>
+
+<h4>Vine 3.2.1.0 (W10 1507+) &raquo; <a class="btn btn-mini" href="dl/wpc/v 3.2.1.0.zip">ZIP</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/844">LiveStore</a> <small><b>(Recommended)</b></small></h4>
+<h4>VineBeta2 3.0.11.0 (W10 1507+) &raquo; <a class="btn btn-mini" href="dl/wpc/vb2 3.0.11.0.zip">ZIP</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/873">LiveStore</a></h4>
+<h4>Bine 1.1.0.1 (W8.1+) &raquo; <a class="btn btn-mini" href="dl/wpc/bine 1.1.0.1.zip">ZIP</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/760">LiveStore</a></h4>
+<h4>Viner 1.0.0.3 (W8.0+) &raquo; <a class="btn btn-mini" href="dl/wpc/v 1.0.0.3.zip">ZIP</a></h4>
+<h4>
+  PrimeVine 1.0.0.0 (WRT 8.1+ / W8.1+) »
+  <a class="btn btn-mini" href="dl/wpc/pv 1.0.0.0_arm.zip">ZIP (ARM)</a>
+  <a class="btn btn-mini" href="dl/wpc/pv 1.0.0.0_x64.zip">ZIP (x64)</a>
+  <a class="btn btn-mini" href="dl/wpc/pv 1.0.0.0_x86.zip">ZIP (x86)</a>
+</h4>
+
+<h4>Canopy 0.9.2.0 (W8.1+) &raquo; <a class="btn btn-mini" href="dl/wpc/canopy 0.9.2.0.zip">ZIP</a> <a class="btn btn-mini btn-primary" href="https://store.live.net.co/app/747">LiveStore</a></h4>
+<small>Big thanks to <a href="user.php?id=7">mralozai</a> & <a href="user.php?id=12">migbrunluz</a>!</small>
+
+</div>
+
+<div class="main-content">
+<h3>Patching Information</h3>
+<p>If you're interested in patching clients for Trellis, here is the full list of URLs. They all point to the same server, so use whatever fits.</p>
+<p>If you do patch a client that's not on the site, please let us know so we can add it!</p>
+<ul>
+    <li><code>trellis.consciousb.one</code></li>
+    <li><code>trls.uk</code></li>
+    <li><code>apivin.cbone.uk</code></li>
+    <li><code>configvin.cbone.uk</code></li>
+    <li><code>mediavin.cbone.uk</code></li>
+    <li><code>apivi.cbone.uk</code></li>
+    <li><code>apv.cbone.uk</code></li>
+</ul>
+
+The explore page will be shown as long as the first two letters of the path are <code>ex</code>.
+
+</div>
+
+</div>
+  <footer>
+    <p><b>&copy; 2026 Trellis</b> by <a href="user.php?id=2">ConsciousBone</a>, <a href="user.php?id=1">calvink19</a>, and <a href="user.php?id=3">Astro15</a><br>
+      Not affiliated with Vine Labs or Twitter Inc.<br><br>
+        <!-- TODO: put the commit thing here using the GitHub Action eventually -->
+      <a href="/cdn-cgi/l/email-protection#b0d1c0c0c3f0d3dfdec3d3d9dfc5c3d29edfded5">DMCA Takedown</a> &middot; <a href="https://discord.gg/XMcyheNBYZ" target="_blank">Discord Server</a> &middot; <a href="https://sup.live.net.co/groups/66cd38d9-f100-487e-a737-07efb32272e1" target="_blank">OneLiveNetwork Group</a>
+    </p>
+  </footer>
+</div><!-- /container -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../assets/js/jquery.js"></script>
+<script src="../assets/js/bootstrap.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65b04efdcb33a10',t:'MTc5NjU1NzI2Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65b04efdcb33a10',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

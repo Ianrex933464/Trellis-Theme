@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rules - Trellis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-responsive.min.css" rel="stylesheet">
+  <style>
+    body { padding-top: 60px; padding-bottom: 40px; background: #fafafa; color: #333; }
+
+    .navbar .brand { color: #1cd85c; letter-spacing: 1px; font-weight: light; }
+    .navbar .brand:hover { color: #1cd85c; letter-spacing: 1px; font-weight: light; }
+
+    .main-content { min-height: 20px; padding: 19px; margin-top: 20px; margin-bottom: 20px;
+                     background-color: #fff; border: 1px solid #e5e5e5; border-radius: 4px;
+                     box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .video-thumb { width: 80px; height: 80px; object-fit: cover; border-radius: 3px;
+                   background: #222; display: block; }
+    .video-thumb-placeholder { width: 80px; height: 80px; background: #222; border-radius: 3px;
+                                display: flex; align-items: center; justify-content: center; }
+    .table td { vertical-align: middle !important; }
+    footer { margin-top: 40px; color: #999; font-size: 12px; text-align: center; }
+
+    .thumbnail { position: relative; transition: box-shadow .15s ease, border-color .15s ease; margin-bottom: 4px; }
+    .thumbnail:hover { border-color: #03bc3e; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+    .pick-badge { position: absolute; top: 6px; left: 6px; z-index: 2; }
+    .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+               overflow: hidden; text-overflow: ellipsis; max-height: 3.6em; line-height: 1.2em; }
+   .post p { margin-bottom: 4px; padding-bottom: 0;}
+   .copypaste { font-size: 1.5em }
+    ul.thumbnails::before,
+    ul.thumbnails::after {
+        display: none !important;
+        content: none !important;
+    }
+    ul.thumbnails {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+        margin-left: 0 !important;
+    }
+    
+    ul.thumbnails > li.vine-col-5 {
+        width: 100% !important;
+        margin: 0 !important;
+        float: none !important;
+        min-width: 0;
+        list-style: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar navbar-fixed-top navbar-inverse">
+  <div class="navbar-inner">
+    <div class="container">
+
+      <!-- Mobile collapse button -->
+      <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </a>
+
+      <a class="brand" href="home.php">Trellis</a>
+
+      <div class="nav-collapse collapse">
+
+        <ul class="nav">
+          <li class="">
+            <a href="home.php">Homepage</a>
+          </li>
+
+          <li class="">
+            <a href="search.php">Search</a>
+          </li>
+
+          <li class="">
+            <a href="download.php">Downloads</a>
+          </li>
+
+          <li class="">
+            <a href="faq.php">FAQ</a>
+          </li>
+
+          <li class="active">
+            <a href="rules.php">Rules</a>
+          </li>
+
+          
+            <li class="">
+              <a href="apply.php">Apply to Join</a>
+            </li>
+
+                  </ul>
+
+
+        
+          <form class="navbar-form pull-right" method="POST" action="account.php">
+            <input type="hidden" name="action" value="login">
+            <input type="hidden" name="redirect_to" value="/web/rules.php">
+
+            <input 
+              class="span2 input"
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+            >
+
+            <input 
+              class="span2"
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            >
+
+            <button class="btn btn-primary" type="submit">
+              Login
+            </button>
+          </form>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+
+<div class="main-content">
+<h2>Rules</h2>
+<p>
+
+<ol>
+    <li>You must be <b>13 or older</b> to use Trellis.</li>
+    <li><b>No NSFW</b> or graphic content.</li>
+    <li><b>Be respectful</b> both on and off platform.</li>
+    <li>Do not make false reports.</li>
+    <li>
+        <b>You may only post content that you have made.</b> If you want to see an original Viner's posts, fill out <a href="https://forms.gle/7jGQ6CCYFd1WQ5BW9">this form</a> and they may be added to Trellis (dependent on whether or not their content is available in the Vine archive).
+    </li>
+    <li><b>Do not post content that is illegal.</b> Anything that is illegal and is posted onto Trellis will be reported to the proper authorities.</li>
+    <li><b>Piracy is not permitted</b> on Trellis in any form (includes bypassing Activation Lock).</li>
+    <li><b>Do not self-promote</b>.</li>
+    <li><b>Do not promote or encourage harm or suicide</b>, or post content that includes you or someone else harming themselves.</li>
+    <li>Trellis is <b>English-only</b>.</li>
+    <li>
+        <b>Alternate account ("alts") are not allowed</b> on Trellis. If we discover a user has an alternate account on Trellis, both their original and their alternate accounts will be banned. The <strong>only</strong> exceptions to this rule are:
+        <ul>
+            <li>If users get explicit permission from a Trellis Team member.</li>
+            <li>Team members themselves.</li>
+        </ul>
+    </li>
+    <li>Content that contains <b>AI-generated media</b> (such as AI-generated videos, photos, and audio) <b>is not allowed</b>, and uploading such content will result in a ban.</li>
+    <li>Evading a ban will result in a ban.</li>
+    <li>Trellis moderators and admins reserve the right to restrict your access to Trellis or to revoke your access entirely for any reason. Moderators and admins have the final say in judgement.</li>
+</ol>
+
+<p>
+    By using Trellis and this Discord server, you agree to abide by these rules.
+</p>
+
+</p>
+</div>
+
+  <footer>
+    <p><b>&copy; 2026 Trellis</b> by <a href="user.php?id=2">ConsciousBone</a>, <a href="user.php?id=1">calvink19</a>, and <a href="user.php?id=3">Astro15</a><br>
+      Not affiliated with Vine Labs or Twitter Inc.<br><br>
+        <!-- TODO: put the commit thing here using the GitHub Action eventually -->
+      <a href="/cdn-cgi/l/email-protection#f495848487b4979b9a87979d9b818796da9b9a91">DMCA Takedown</a> &middot; <a href="https://discord.gg/XMcyheNBYZ" target="_blank">Discord Server</a> &middot; <a href="https://sup.live.net.co/groups/66cd38d9-f100-487e-a737-07efb32272e1" target="_blank">OneLiveNetwork Group</a>
+    </p>
+  </footer>
+</div><!-- /container -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../assets/js/jquery.js"></script>
+<script src="../assets/js/bootstrap.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65b04fcee3877fa',t:'MTc5NjU1NzI2NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65b04fcee3877fa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

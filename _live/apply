@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Apply for Trellis - Trellis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link href="../assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/css/bootstrap-responsive.min.css" rel="stylesheet">
+  <style>
+    body { padding-top: 60px; padding-bottom: 40px; background: #fafafa; color: #333; }
+
+    .navbar .brand { color: #1cd85c; letter-spacing: 1px; font-weight: light; }
+    .navbar .brand:hover { color: #1cd85c; letter-spacing: 1px; font-weight: light; }
+
+    .main-content { min-height: 20px; padding: 19px; margin-top: 20px; margin-bottom: 20px;
+                     background-color: #fff; border: 1px solid #e5e5e5; border-radius: 4px;
+                     box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .video-thumb { width: 80px; height: 80px; object-fit: cover; border-radius: 3px;
+                   background: #222; display: block; }
+    .video-thumb-placeholder { width: 80px; height: 80px; background: #222; border-radius: 3px;
+                                display: flex; align-items: center; justify-content: center; }
+    .table td { vertical-align: middle !important; }
+    footer { margin-top: 40px; color: #999; font-size: 12px; text-align: center; }
+
+    .thumbnail { position: relative; transition: box-shadow .15s ease, border-color .15s ease; margin-bottom: 4px; }
+    .thumbnail:hover { border-color: #03bc3e; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+    .pick-badge { position: absolute; top: 6px; left: 6px; z-index: 2; }
+    .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+               overflow: hidden; text-overflow: ellipsis; max-height: 3.6em; line-height: 1.2em; }
+   .post p { margin-bottom: 4px; padding-bottom: 0;}
+   .copypaste { font-size: 1.5em }
+    ul.thumbnails::before,
+    ul.thumbnails::after {
+        display: none !important;
+        content: none !important;
+    }
+    ul.thumbnails {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+        margin-left: 0 !important;
+    }
+    
+    ul.thumbnails > li.vine-col-5 {
+        width: 100% !important;
+        margin: 0 !important;
+        float: none !important;
+        min-width: 0;
+        list-style: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="navbar navbar-fixed-top navbar-inverse">
+  <div class="navbar-inner">
+    <div class="container">
+
+      <!-- Mobile collapse button -->
+      <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </a>
+
+      <a class="brand" href="home.php">Trellis</a>
+
+      <div class="nav-collapse collapse">
+
+        <ul class="nav">
+          <li class="">
+            <a href="home.php">Homepage</a>
+          </li>
+
+          <li class="">
+            <a href="search.php">Search</a>
+          </li>
+
+          <li class="">
+            <a href="download.php">Downloads</a>
+          </li>
+
+          <li class="">
+            <a href="faq.php">FAQ</a>
+          </li>
+
+          <li class="">
+            <a href="rules.php">Rules</a>
+          </li>
+
+          
+            <li class="active">
+              <a href="apply.php">Apply to Join</a>
+            </li>
+
+                  </ul>
+
+
+        
+          <form class="navbar-form pull-right" method="POST" action="account.php">
+            <input type="hidden" name="action" value="login">
+            <input type="hidden" name="redirect_to" value="/web/apply.php">
+
+            <input 
+              class="span2 input"
+              type="email"
+              name="email"
+              placeholder="Email"
+              required
+            >
+
+            <input 
+              class="span2"
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            >
+
+            <button class="btn btn-primary" type="submit">
+              Login
+            </button>
+          </form>
+
+        
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container">
+
+<div class="container">
+<style>
+  .verification-picker .tab-buttons { margin-bottom: 20px; }
+  .verification-picker .toggle-tab {
+    margin: 0 5px 8px 0;
+    padding: 10px 20px;
+    text-align: center;
+    line-height: 1.4;
+  }
+  .verification-picker .toggle-tab strong,
+  .verification-picker .toggle-tab .muted { display: block; }
+  .verification-picker .toggle-tab .muted { font-size: 11px; }
+  .verification-picker .toggle-tab.btn-primary strong { color: #fff; }
+  .verification-picker .toggle-tab.btn-primary .muted { color: rgba(255, 255, 255, 0.75) !important; }
+  .verification-picker .toggle-tab.disabled { opacity: 0.45; cursor: not-allowed; }
+  .verification-picker .verification-method-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+  .verification-picker .verification-tab-content { overflow: visible; }
+  .verification-picker .verification-tab-content .tab-pane { display: none; }
+  .verification-picker .verification-tab-content pre { white-space: pre-wrap; word-break: break-word; }
+  .verification-picker .allowed-profile-heading { margin-bottom: 4px; font-size: 12px; }
+  .verification-picker .allowed-profile-formats { font-size: 12px; }
+</style>
+
+<div class="row">
+  <div class="span6 offset3">
+    <h2>Apply for Trellis</h2>
+    <p>Fill out every section below, then click <strong>Submit Application</strong>.<br>
+    Remember that there's only <b>one application per person.</b></p>
+    
+    
+        
+    <p><b>Already applied?</b> Enter the email and password you applied with to see your status
+       (and edit/resubmit if a revision was requested):</p>
+
+    
+    <form method="POST" autocomplete="off" style="margin-bottom:20px;">
+      <input type="hidden" name="action" value="check_status">
+      <input type="email" name="status_email" required placeholder="your@email.com">
+      <input type="password" name="status_password" required placeholder="Password">
+      <button type="submit" class="btn btn-primary">Check Status</button>
+    </form>
+
+    <hr>
+
+      
+      <h4>1. Discord Verification</h4>
+      <p>Join the <a href="https://discord.gg/XMcyheNBYZ" target="_blank">Trellis Discord server</a>, then run the below command in any channel.</p>
+      <p><strong class="copypaste">Do NOT copy and paste it! You have to manually write out and run the slash command.</strong></p>
+      <div unselectable="on" style="-webkit-user-select:none;user-select:none;" onselectstart="return false;" onmousedown="return false;"><pre>/verify 567405</pre></div>
+      <p><small>We link your Discord account so we can see if you're in the server and your message history.</small></p>
+
+      <hr>
+
+      <h4>2. Email</h4>
+              <form method="POST" class="form-inline">
+          <input type="hidden" name="action" value="send_email_code">
+          <input type="email" name="email" required placeholder="your@email.com">
+          <button type="submit" class="btn btn-primary">Send Code</button>
+        </form>
+      
+      <hr>
+
+      <form method="POST" autocomplete="off">
+        <input type="hidden" name="action" value="submit">
+        <input type="hidden" name="email" value="">
+        <fieldset disabled>
+
+                  <div class="alert">
+            <b>Finish verifying your Discord account and email above to continue the rest of the application.</b>
+          </div>
+          
+        
+        <h4>3. Password</h4>
+        <label>Password (min. 8 chars)</label>
+        <input type="password" name="password"  minlength="8">
+        <label>Confirm password</label>
+        <input type="password" name="password_confirm"  minlength="8">
+        <p><small>You'll choose a username after your application is accepted.</small></p>
+
+        <h4>4. Date of Birth</h4>
+        <input type="date" name="dob"  max="2013-12-06" value="">
+
+            <div class="verification-picker">
+      <input type="hidden" name="displayed_verification_code"
+             value="trail honey flame lemon ember star">
+      <h4>5. Verify using...</h4>
+
+      <div class="tabbable">
+        <div class="tab-buttons">
+          <button type="button" class="btn btn-large toggle-tab"
+                  data-method="social_media" aria-pressed="false">
+            <strong>Social media profile</strong>
+            <span class="muted">Provide and verify a previously existing,<br>publicly accessible social media profile.</span>
+            <span class="muted"><strong>Wait time: 1-3 days</strong></span>
+          </button>
+
+          <button type="button" class="btn btn-large toggle-tab"
+                  data-method="discord_activity" aria-pressed="false">
+            <strong>Discord activity</strong>
+            <span class="muted">Be active in the Trellis Discord<br>server for a minimum of 3 days.</span>
+            <span class="muted"><strong>Wait time: 3-7 days</strong></span>
+          </button>
+        </div>
+
+        <input class="verification-method-input" type="radio" name="verification_method"
+               value="social_media" required >
+        <input class="verification-method-input" type="radio" name="verification_method"
+               value="discord_activity" required >
+
+        <div class="tab-content verification-tab-content">
+          <div class="tab-pane social-verification-details" data-method="social_media">
+            <p>Verifying using a social media profile is typically faster, <em>however</em> you <strong>must have a good amount of history</strong> on the profile you provide.</p>
+            <p>A "good amount of history" typically looks like 5 to 10 high quality publicly viewable posts.</p>
+            <p>You <strong>must include the following verification code</strong> somewhere visible in your profile, such as in a bio or "About me" section:</p>
+            <pre><strong>trail honey flame lemon ember star</strong></pre>
+            <p>The profile you provide <strong>must be publicly accessible</strong> for us to review it. Once you have added the code, provide its URL below.</p>
+            <label>Public profile URL</label>
+            <input type="url" name="social_profile_url" class="input-block-level social-profile-url"
+                   value=""
+                   placeholder="https://www.example.com/@username">
+            <p class="muted allowed-profile-heading">Allowed social media platforms:</p>
+            <ul class="muted allowed-profile-formats">
+              <li>YouTube <code><small>https://youtube.com/@username</small></code></li>
+              <li>TikTok <code><small>https://tiktok.com/@username</small></code></li>
+              <li>Instagram <code><small>https://instagram.com/username</small></code></li>
+              <li>Bluesky <code><small>https://bsky.app/profile/username</small></code></li>
+              <li>X (formerly Twitter) <code><small>https://x.com/username</small></code></li>
+              <li>Reddit <code><small>https://reddit.com/user/username</small></code></li>
+              <li>Roblox <code><small>https://roblox.com/users/id/profile</small></code></li>
+              <li>Scratch <code><small>https://scratch.mit.edu/users/username</small></code></li>
+            </ul>
+          </div>
+
+          <div class="tab-pane discord-verification-details" data-method="discord_activity">
+            <p>Instead of providing a social media account, you can verify yourself through activity in the Trellis Discord server.</p>
+            <p>You <strong>must remain active</strong> in the server for at least <strong>3 days</strong> before your application will be reviewed.</p>
+            <p>We will use the Discord account linked in step 1 and its server activity to verify this application.</p>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-small clear-verification-choice" style="display:none; margin-bottom:12px;">
+        Undo verification choice
+      </button>
+    </div>
+    
+        <h4>6. Your Application</h4>
+        <label>Why do you want to join Trellis?</label>
+        <textarea name="why_join" rows="5"  minlength="35" placeholder="Tell us a bit about yourself..."></textarea>
+
+        </fieldset>
+
+        <button type="submit" class="btn btn-success btn-large">Submit Application</button><br>
+        <p>By submitting this application, you agree to follow the rules stated in the Discord server in the <code>#rules</code> channel and the <a href="rules.php">Trellis rules</a>.<br />Failure to follow the rules will result in moderation action being taken against your account.</p>
+      </form>
+      </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.verification-picker').forEach(function (picker) {
+    var radios = Array.prototype.slice.call(picker.querySelectorAll('.verification-method-input'));
+    var tabs = Array.prototype.slice.call(picker.querySelectorAll('.toggle-tab'));
+    var panes = Array.prototype.slice.call(picker.querySelectorAll('.verification-tab-content .tab-pane'));
+    var socialUrl = picker.querySelector('.social-profile-url');
+    var clearButton = picker.querySelector('.clear-verification-choice');
+
+    function selectedValue() {
+      var selected = radios.find(function (radio) { return radio.checked; });
+      return selected ? selected.value : '';
+    }
+
+    function syncPicker() {
+      var selected = selectedValue();
+      radios.forEach(function (radio) {
+        radio.disabled = selected !== '' && radio.value !== selected;
+      });
+      tabs.forEach(function (tab) {
+        var isSelected = tab.getAttribute('data-method') === selected;
+        var isDisabled = selected !== '' && !isSelected;
+        tab.disabled = isDisabled;
+        tab.classList.toggle('btn-primary', isSelected);
+        tab.classList.toggle('disabled', isDisabled);
+        tab.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+        tab.setAttribute('aria-disabled', isDisabled ? 'true' : 'false');
+      });
+      panes.forEach(function (pane) {
+        pane.style.display = pane.getAttribute('data-method') === selected ? 'block' : 'none';
+      });
+      socialUrl.disabled = selected !== 'social_media';
+      socialUrl.required = selected === 'social_media';
+      clearButton.style.display = selected ? 'inline-block' : 'none';
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var method = tab.getAttribute('data-method');
+        var radio = radios.find(function (candidate) { return candidate.value === method; });
+        if (!radio || tab.disabled) return;
+        radio.checked = true;
+        syncPicker();
+      });
+    });
+    clearButton.addEventListener('click', function () {
+      radios.forEach(function (radio) { radio.checked = false; radio.disabled = false; });
+      syncPicker();
+    });
+    syncPicker();
+  });
+});
+</script>
+
+  <footer>
+    <p><b>&copy; 2026 Trellis</b> by <a href="user.php?id=2">ConsciousBone</a>, <a href="user.php?id=1">calvink19</a>, and <a href="user.php?id=3">Astro15</a><br>
+      Not affiliated with Vine Labs or Twitter Inc.<br><br>
+        <!-- TODO: put the commit thing here using the GitHub Action eventually -->
+      <a href="/cdn-cgi/l/email-protection#57362727241734383924343e3822243579383932">DMCA Takedown</a> &middot; <a href="https://discord.gg/XMcyheNBYZ" target="_blank">Discord Server</a> &middot; <a href="https://sup.live.net.co/groups/66cd38d9-f100-487e-a737-07efb32272e1" target="_blank">OneLiveNetwork Group</a>
+    </p>
+  </footer>
+</div><!-- /container -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="../assets/js/jquery.js"></script>
+<script src="../assets/js/bootstrap.js"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65b04f2ceb24f5c',t:'MTc5NjU1NzI2Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65b04f2ceb24f5c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
