@@ -1,0 +1,227 @@
+/* ==========================================================================
+   VINE 2015 — video player chrome (replaces the browser's native controls)
+   Same palette as the skin: green #00bf8f scrubber, white glyphs on a
+   translucent charcoal gradient, 3px radius, Helvetica time readout.
+   ========================================================================== */
+
+.v-player {
+  position: relative;
+  display: block;
+  background: #000;
+  border-radius: var(--vine-radius, 3px);
+  overflow: hidden;
+  line-height: 0;
+  isolation: isolate;
+}
+
+.v-player video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+
+/* centre play affordance, only while paused */
+.v-player__big {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .42);
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(.94);
+  transition: opacity .15s ease, transform .15s ease, background .12s ease;
+}
+
+.v-player.is-paused .v-player__big {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.v-player__big:hover { background: rgba(0, 0, 0, .62); }
+.v-player__big:focus-visible { outline: 2px solid rgba(255, 255, 255, .85); outline-offset: 2px; }
+
+.v-player__big svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-left: 3px;
+  fill: #fff;
+}
+
+/* control bar */
+.v-player__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 18px 8px 7px;
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, .5) 55%,
+    rgba(0, 0, 0, .78) 100%);
+  line-height: 1;
+  color: #fff;
+}
+
+.v-player__btn {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--vine-radius, 3px);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: .88;
+  transition: opacity .12s ease, background .12s ease;
+}
+
+.v-player__btn:hover { opacity: 1; background: rgba(255, 255, 255, .14); }
+.v-player__btn:active { background: rgba(255, 255, 255, .22); }
+.v-player__btn:focus-visible { outline: 2px solid rgba(255, 255, 255, .85); outline-offset: 1px; }
+.v-player__btn svg { display: block; width: 16px; height: 16px; fill: #fff; }
+
+.v-player__btn.is-off { opacity: .45; }
+.v-player__btn.is-off:hover { opacity: .75; }
+
+/* scrubber — native range, restyled so it keeps keyboard + touch support */
+.v-player__rail {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 40px;
+  height: 18px;
+  margin: 0 2px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.v-player__rail::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg,
+    var(--vine-green, #00bf8f) 0%,
+    var(--vine-green, #00bf8f) var(--p, 0%),
+    rgba(255, 255, 255, .34) var(--p, 0%),
+    rgba(255, 255, 255, .34) 100%);
+}
+
+.v-player__rail::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .34);
+}
+
+.v-player__rail::-moz-range-progress {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--vine-green, #00bf8f);
+}
+
+.v-player__rail::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .28);
+}
+
+.v-player__rail::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, .28);
+}
+
+.v-player__rail:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, .85);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.v-player__time {
+  flex: 0 0 auto;
+  min-width: 72px;
+  font-family: var(--vine-font, Helvetica, Arial, sans-serif);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, .92);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* fullscreen: fill the screen, keep the video's square frame intact */
+.v-player:fullscreen,
+.v-player:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background: #000;
+}
+
+.v-player:fullscreen video,
+.v-player:-webkit-full-screen video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.v-player:fullscreen .v-player__bar,
+.v-player:-webkit-full-screen .v-player__bar { padding: 22px 18px 14px; }
+
+/* --------------------------------------------------------------------------
+   Responsive: tighter bar and time readout on small screens
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .v-player__bar { gap: 4px; padding: 16px 6px 6px; }
+  .v-player__time { min-width: 64px; font-size: 10px; }
+}
+
+@media (max-width: 767px) {
+  .v-player__big { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .v-player__big svg { width: 22px; height: 22px; }
+  .v-player__btn { width: 34px; height: 34px; }
+}
+
+@media (max-width: 479px) {
+  .v-player__bar { gap: 2px; padding: 14px 4px 4px; }
+  .v-player__btn { width: 32px; height: 32px; }
+  .v-player__btn svg { width: 15px; height: 15px; }
+  .v-player__time { min-width: 0; font-size: 10px; }
+  .v-player__rail { margin: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-player__big { transition: none; }
+}

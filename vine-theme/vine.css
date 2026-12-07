@@ -1,0 +1,1592 @@
+/* ==========================================================================
+   VINE 2015 — interface recreation for Trellis (trellis.consciousb.one)
+   Values taken from the original vine.co stylesheet (vine-ember.css, 2015):
+   green #00bf8f / hover #00d9a3, ink #464646, muted #9b9b9b, hairline #e4e4e4,
+   canvas #f6f5f6, alert #f64e5d, explore blue #5587d7, popular orange #ffb14d,
+   header 40px fixed, timeline column 535px, sidebar 270px, avatars 38/24/20,
+   post action icons 21px with 20px spacing, caption 12px/.029em.
+   Written as a skin: no PHP, database or auth code is touched.
+   ========================================================================== */
+
+@font-face {
+  font-family: "vine_actions";
+  src: url("fonts/vine_actions.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --vine-green: #00bf8f;
+  --vine-green-hover: #00d9a3;
+  --vine-green-dark: #00a97e;
+  --vine-ink: #464646;
+  --vine-muted: #9b9b9b;
+  --vine-faint: #b2b2b2;
+  --vine-line: #e4e4e4;
+  --vine-canvas: #f6f5f6;
+  --vine-red: #f64e5d;
+  --vine-blue: #5587d7;
+  --vine-orange: #ffb14d;
+  --vine-header-h: 40px;
+  --vine-timeline-w: 535px;
+  --vine-sidebar-w: 270px;
+  --vine-radius: 3px;
+  --vine-font: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", sans-serif;
+  --vine-ease: cubic-bezier(.2, .6, .3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   1. Base
+   -------------------------------------------------------------------------- */
+
+html { background: #fff; }
+
+body {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  background: var(--vine-canvas) !important;
+  color: var(--vine-ink) !important;
+  font-family: var(--vine-font) !important;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.vine-has-header { padding-top: var(--vine-header-h) !important; }
+
+body.vine-mobile { padding-top: 45px !important; }
+
+a { color: var(--vine-green); text-decoration: none; }
+a:hover, a:focus { color: var(--vine-green-hover); text-decoration: none; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--vine-font);
+  font-weight: 700;
+  color: var(--vine-ink);
+  letter-spacing: -0.01em;
+  margin: 0 0 .5em;
+}
+h1 { font-size: 40px; }
+h2 { font-size: 26px; font-weight: 500; }
+h3 { font-size: 20px; }
+h4 { font-size: 16px; }
+h5 { font-size: 14px; }
+
+p { margin: 0 0 .75em; }
+small { font-size: 11px; }
+
+hr { border: 0; border-top: 1px solid var(--vine-line); margin: 20px 0; }
+
+img { max-width: 100%; }
+
+::selection { background: rgba(0, 191, 143, .18); color: var(--vine-ink); }
+
+/* Hide the legacy Bootstrap chrome; the Vine header replaces it. */
+.navbar, .navbar-fixed-top, .navbar-inverse { display: none !important; }
+
+/* --------------------------------------------------------------------------
+   2. Icons — original Vine action font
+   -------------------------------------------------------------------------- */
+
+[class^="v-i-"], [class*=" v-i-"] {
+  font-family: "vine_actions" !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-font-smoothing: antialiased;
+}
+
+.v-i-feed:before { content: "\e612"; }
+.v-i-index:before { content: "\e613"; }
+.v-i-popular:before { content: "\e611"; }
+.v-i-search:before { content: "\e610"; }
+.v-i-profile:before { content: "\e622"; }
+.v-i-like:before { content: "\e61a"; }
+.v-i-like-stroked:before { content: "\e626"; }
+.v-i-revine:before { content: "\e619"; }
+.v-i-revine-stroked:before { content: "\e62f"; }
+.v-i-comment:before { content: "\e624"; }
+.v-i-comment-stroked:before { content: "\e62d"; }
+.v-i-loops:before { content: "\e62a"; }
+.v-i-share:before { content: "\e628"; }
+.v-i-twitter:before { content: "\e61e"; }
+.v-i-facebook:before { content: "\e61d"; }
+.v-i-embed:before { content: "\e61c"; }
+.v-i-email:before { content: "\e61b"; }
+.v-i-verified:before { content: "\e60a"; }
+.v-i-settings:before { content: "\e60b"; }
+.v-i-plus:before { content: "\e60c"; }
+.v-i-close:before { content: "\e608"; }
+.v-i-menu:before { content: "\e631"; }
+.v-i-tag:before { content: "\e620"; }
+.v-i-venue:before { content: "\e61f"; }
+.v-i-dots:before { content: "\e630"; }
+.v-i-dots-v:before { content: "\e62e"; }
+.v-i-arrow-right:before { content: "\e616"; }
+.v-i-arrow-left:before { content: "\e617"; }
+.v-i-check:before { content: "\e60e"; }
+.v-i-alert:before { content: "\e60f"; }
+.v-i-lock:before { content: "\e60d"; }
+.v-i-fire:before { content: "\e62c"; }
+.v-i-grid:before { content: "\e635"; }
+.v-i-list:before { content: "\e623"; }
+.v-i-fullscreen:before { content: "\e618"; }
+.v-i-logout:before { content: "\e62b"; }
+.v-i-carrow:before { content: "\e621"; }
+.v-i-carrow-left:before { content: "\e633"; }
+.v-i-apple:before { content: "\e603"; }
+.v-i-android:before { content: "\e604"; }
+.v-i-audio-on:before { content: "\e600"; }
+.v-i-audio-off:before { content: "\e601"; }
+
+/* Bootstrap 2 glyphicons used by the legacy pages -> Vine glyphs. */
+.icon-repeat:before, .icon-refresh:before { content: "\e62a"; font-family: "vine_actions"; }
+.icon-heart:before { content: "\e626"; font-family: "vine_actions"; }
+.icon-retweet:before { content: "\e62f"; font-family: "vine_actions"; }
+.icon-comment:before { content: "\e62d"; font-family: "vine_actions"; }
+.icon-map-marker:before { content: "\e61f"; font-family: "vine_actions"; }
+.icon-search:before { content: "\e610"; font-family: "vine_actions"; }
+.icon-user:before { content: "\e622"; font-family: "vine_actions"; }
+.icon-home:before { content: "\e612"; font-family: "vine_actions"; }
+.icon-star:before { content: "\e60e"; font-family: "vine_actions"; }
+i[class^="icon-"], i[class*=" icon-"] {
+  font-family: "vine_actions";
+  font-style: normal;
+  background-image: none !important;
+  width: auto;
+  height: auto;
+  vertical-align: -1px;
+}
+.icon-white { color: inherit; }
+
+/* --------------------------------------------------------------------------
+   3. Header — 40px fixed white bar, centred wordmark, icon rail, search pill
+   -------------------------------------------------------------------------- */
+
+.vine-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--vine-header-h);
+  background: #fff;
+  box-shadow: 0 0 5px rgba(0, 0, 0, .12);
+  z-index: 10050;
+  text-align: center;
+  margin: 0 !important;
+}
+
+.vine-header .v-brand {
+  display: inline-block;
+  margin-top: 8px;
+  height: 24px;
+  color: var(--vine-green);
+  font-family: "vine_actions" !important;
+  font-size: 26px;
+  line-height: 24px;
+  outline: 0;
+  letter-spacing: 0;
+}
+.vine-header .v-brand:before {
+  content: "";
+  display: block;
+  width: 78px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: url("img/trellis_wordmark.png") no-repeat center / contain;
+  mask: url("img/trellis_wordmark.png") no-repeat center / contain;
+}
+.vine-header .v-brand:hover { color: var(--vine-green-hover); }
+.vine-header .v-brand .v-brand-mark {
+  display: block;
+  width: 78px;
+  height: 24px;
+  background: currentColor;
+  -webkit-mask: url("img/trellis_wordmark.png") no-repeat center / contain;
+  mask: url("img/trellis_wordmark.png") no-repeat center / contain;
+}
+
+.vine-header .v-rail {
+  position: absolute;
+  top: 0; left: 20px;
+  display: flex;
+  align-items: center;
+  height: var(--vine-header-h);
+  gap: 20px;
+}
+
+.vine-header .v-rail a,
+.vine-header .v-rail button.v-rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #000;
+  opacity: .3;
+  font-size: 20px;
+  line-height: 40px;
+  transition: opacity .15s ease, color .15s ease;
+  cursor: pointer;
+}
+.vine-header .v-rail a:hover,
+.vine-header .v-rail button.v-rail-btn:hover,
+.vine-header .v-rail a:focus,
+.vine-header .v-rail button.v-rail-btn:focus {
+  opacity: 1;
+  outline: 0;
+}
+.vine-header .v-rail button.v-rail-btn.v-menu-btn { display: none; }
+.vine-header .v-rail a.v-feed:hover,
+.vine-header .v-rail a.v-feed.is-active { color: var(--vine-green); }
+.vine-header .v-rail a.v-index:hover,
+.vine-header .v-rail a.v-index.is-active { color: var(--vine-blue); }
+.vine-header .v-rail a.v-popular:hover,
+.vine-header .v-rail a.v-popular.is-active { color: var(--vine-orange); }
+.vine-header .v-rail a.is-active { opacity: 1; }
+
+/* search pill */
+.vine-header .v-search {
+  position: absolute;
+  right: 122px; /* clears the account block (right: 20px + ~92px) */
+  top: 6px;
+}
+.vine-header .v-search form { margin: 0; }
+.vine-header .v-search input[type="search"],
+.vine-header .v-search input[type="text"] {
+  width: 170px;
+  height: 28px;
+  padding: 5px 30px 4px 10px;
+  margin: 2px 0 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--vine-line);
+  color: var(--vine-ink);
+  font: 400 12px/16px var(--vine-font);
+  letter-spacing: .029em;
+  box-sizing: border-box;
+  transition: background .15s ease, width .2s var(--vine-ease);
+}
+.vine-header .v-search input:focus {
+  outline: 0;
+  background: #dcdcdc;
+  width: 210px;
+}
+.vine-header .v-search .v-search-btn {
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 36px;
+  height: 28px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--vine-faint);
+  font-size: 18px;
+  line-height: 28px;
+  cursor: pointer;
+}
+.vine-header .v-search .v-search-btn:hover { color: var(--vine-ink); }
+
+/* account / menu */
+.vine-header .v-account {
+  position: absolute;
+  right: 20px;
+  top: 0;
+  height: var(--vine-header-h);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.vine-header .v-account .v-login-link {
+  font-size: 12px;
+  letter-spacing: .029em;
+  color: var(--vine-ink);
+  padding: 4px 12px;
+  border: 1px solid var(--vine-line);
+  border-radius: 14px;
+  line-height: 18px;
+  white-space: nowrap;
+}
+.vine-header .v-account .v-login-link:hover {
+  color: #fff;
+  background: var(--vine-green);
+  border-color: var(--vine-green);
+}
+.vine-header .v-account .v-avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+.vine-header .v-account .v-more {
+  width: 22px;
+  height: 40px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--vine-faint);
+  font-size: 18px;
+  cursor: pointer;
+}
+.vine-header .v-account .v-more:hover { color: var(--vine-ink); }
+
+/* dropdown (built by JS from the original nav) */
+.vine-menu {
+  position: fixed;
+  top: 44px;
+  right: 20px;
+  min-width: 190px;
+  background: #fff;
+  border-radius: var(--vine-radius);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+  z-index: 10060;
+  padding: 6px 0;
+  display: none;
+}
+.vine-menu.is-open { display: block; animation: vine-pop .12s var(--vine-ease); }
+.vine-menu a,
+.vine-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--vine-ink);
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.vine-menu a:hover,
+.vine-menu button:hover { background: var(--vine-canvas); color: var(--vine-green); }
+.vine-menu .v-i-feed,
+.vine-menu .v-i-search,
+.vine-menu .v-i-tag { color: var(--vine-muted); }
+
+/* login panel (moved, not re-created) */
+.vine-login-panel {
+  position: fixed;
+  top: 44px;
+  right: 20px;
+  width: 280px;
+  background: #fff;
+  border-radius: var(--vine-radius);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .18);
+  z-index: 10060;
+  padding: 18px;
+  display: none;
+}
+.vine-login-panel.is-open { display: block; animation: vine-pop .12s var(--vine-ease); }
+.vine-login-panel form,
+.vine-login-panel form.navbar-form {
+  float: none !important;
+  display: block;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+.vine-login-panel h5 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--vine-muted);
+  font-weight: 400;
+  letter-spacing: .029em;
+}
+.vine-login-panel input[type="email"],
+.vine-login-panel input[type="password"],
+.vine-login-panel input[type="text"] {
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--vine-line);
+  border-radius: var(--vine-radius);
+  background: var(--vine-canvas);
+  color: var(--vine-ink);
+  font-size: 13px;
+  box-sizing: border-box;
+}
+.vine-login-panel input:focus { outline: 0; border-color: var(--vine-green); background: #fff; }
+.vine-login-panel .btn { width: 100%; margin: 4px 0 0; }
+.vine-login-panel .v-hint { clear: both; display: block; margin-top: 12px; font-size: 11px; color: var(--vine-muted); }
+.vine-login-panel .v-hint a { color: var(--vine-green); }
+
+@keyframes vine-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* mobile header */
+body.vine-mobile .vine-header {
+  height: 45px;
+  background: var(--vine-green);
+  box-shadow: none;
+}
+body.vine-mobile .vine-header .v-brand { margin-top: 12px; color: #fff; height: 20px; font-size: 22px; line-height: 20px; }
+body.vine-mobile .vine-header .v-brand:before { width: 65px; height: 20px; }
+body.vine-mobile .vine-header .v-rail { left: 0; gap: 0; }
+body.vine-mobile .vine-header .v-rail a,
+body.vine-mobile .vine-header .v-rail button.v-rail-btn {
+  width: 50px;
+  height: 45px;
+  line-height: 45px;
+  font-size: 23px;
+  color: #fff;
+  opacity: 1;
+}
+body.vine-mobile .vine-header .v-rail .v-desktop-only { display: none; }
+body.vine-mobile .vine-header .v-search {
+  right: 0;
+  top: 0;
+  width: 50px;
+  height: 45px;
+}
+body.vine-mobile .vine-header .v-search input { display: none; }
+body.vine-mobile .vine-header .v-search .v-search-btn {
+  position: static;
+  width: 50px;
+  height: 45px;
+  font-size: 21px;
+  line-height: 45px;
+  color: #fff;
+}
+body.vine-mobile .vine-header .v-search.is-open {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 45px;
+  height: auto;
+  padding: 8px 10px;
+  background: var(--vine-green);
+  width: auto;
+}
+body.vine-mobile .vine-header .v-search.is-open input {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 32px;
+  background: #fff;
+  border-radius: 16px;
+}
+body.vine-mobile .vine-header .v-search.is-open .v-search-btn {
+  position: absolute;
+  right: 16px;
+  top: 8px;
+  height: 32px;
+  width: 32px;
+  color: var(--vine-muted);
+  font-size: 17px;
+}
+body.vine-mobile .vine-header .v-account { display: none; }
+body.vine-mobile .vine-header .v-rail .v-menu-btn { display: inline-flex !important; }
+body.vine-mobile .vine-drawer .vine-login-panel {
+  position: static;
+  display: block;
+  width: auto;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 16px 18px 26px;
+  border-top: 1px solid #f1f0f1;
+}
+
+body.vine-mobile .vine-menu,
+body.vine-mobile .vine-login-panel {
+  top: 45px;
+  right: 0;
+  left: 0;
+  width: auto;
+  border-radius: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .16);
+  padding: 10px 0;
+}
+body.vine-mobile .vine-login-panel { padding: 18px; }
+
+/* mobile drawer */
+.vine-drawer {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 260px;
+  max-width: 82vw;
+  background: #fff;
+  z-index: 10070;
+  transform: translateX(-100%);
+  transition: transform .22s var(--vine-ease);
+  overflow-y: auto;
+  padding-bottom: 24px;
+}
+.vine-drawer.is-open { transform: none; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .35); }
+.vine-drawer .v-drawer-head {
+  height: 45px;
+  background: var(--vine-green);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  font-size: 13px;
+  letter-spacing: .029em;
+}
+.vine-drawer a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  font-size: 14px;
+  color: var(--vine-ink);
+  border-bottom: 1px solid #f1f0f1;
+}
+.vine-drawer a:hover { background: var(--vine-canvas); color: var(--vine-green); }
+.vine-drawer a .v-i-feed { color: var(--vine-green); }
+
+/* --------------------------------------------------------------------------
+   4. Page scaffolding
+   -------------------------------------------------------------------------- */
+
+.container,
+.container-fluid {
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.vine-shell {
+  width: 100%;
+  max-width: 1010px;
+  margin: 0 auto;
+  padding: 26px 20px 60px;
+  box-sizing: border-box;
+}
+
+.vine-shell--wide { max-width: 1220px; }
+
+/* Explore / feed pages: timeline column + right sidebar, like vine.co */
+.vine-columns {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 40px;
+}
+
+.vine-col-main { width: 100%; max-width: 700px; min-width: 0; }
+.vine-col-side { width: var(--vine-sidebar-w); flex: 0 0 var(--vine-sidebar-w); }
+
+/* panels: the old .main-content card becomes a flat Vine surface */
+.main-content {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 30px !important;
+  min-height: 0 !important;
+}
+
+.vine-panel {
+  background: #fff;
+  border-radius: var(--vine-radius);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.vine-panel--flush { padding: 0; overflow: hidden; }
+
+.vine-section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 16px;
+}
+.vine-section-title h2 { font-size: 18px; font-weight: 700; margin: 0; }
+.vine-section-title .v-more-link { font-size: 12px; letter-spacing: .029em; }
+
+.vine-breadcrumb { margin: 0 0 16px; font-size: 12px; color: var(--vine-muted); letter-spacing: .029em; }
+.vine-breadcrumb a { color: var(--vine-muted); }
+.vine-breadcrumb a:hover { color: var(--vine-green); }
+
+/* --------------------------------------------------------------------------
+   5. Feed grid — 300px posts with 30px gutters, as on vine.co/explore
+   -------------------------------------------------------------------------- */
+
+ul.thumbnails {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none;
+}
+ul.thumbnails::before,
+ul.thumbnails::after { display: none !important; content: none !important; }
+
+ul.thumbnails > li,
+ul.thumbnails > li.vine-col-5,
+ul.thumbnails > li.post {
+  width: auto !important;
+  margin: 0 !important;
+  float: none !important;
+  min-width: 0;
+  list-style: none;
+  position: relative;
+  background: #fff;
+  border-radius: 0 0 var(--vine-radius) var(--vine-radius);
+  padding: 0 0 14px;
+  overflow: hidden;
+  transition: box-shadow .18s ease;
+}
+ul.thumbnails > li:hover { box-shadow: 0 2px 10px rgba(0, 0, 0, .1); }
+
+ul.thumbnails a.thumbnail {
+  display: block !important;
+  position: relative;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0;
+  background: #111;
+  line-height: 0;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+ul.thumbnails a.thumbnail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .4), rgba(0, 0, 0, 0) 55%);
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+ul.thumbnails a.thumbnail img,
+ul.thumbnails a.thumbnail video {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: #111;
+  transition: transform .3s var(--vine-ease), opacity .18s ease;
+}
+ul.thumbnails li:hover a.thumbnail::after { opacity: 1; }
+
+/* caption + author card under the tile */
+ul.thumbnails > li > div {
+  padding: 11px 14px 0;
+  color: var(--vine-muted);
+  position: relative;
+  z-index: 1;
+}
+ul.thumbnails > li > div > p {
+  margin: 0 0 5px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: .029em;
+  color: var(--vine-muted);
+}
+ul.thumbnails > li > div > p.clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 48px;
+}
+ul.thumbnails > li > div > p a {
+  color: var(--vine-ink);
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+}
+ul.thumbnails > li > div > p a:hover { color: var(--vine-green); }
+/* counts live on the tile as a badge, not in the card */
+ul.thumbnails > li > div > p:last-child { display: none; }
+
+/* loop badge — bottom left, as on vine.co grids */
+.v-tile-loops {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: .029em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+.v-tile-loops .v-i-loops { font-size: 14px; }
+ul.thumbnails li:hover .v-tile-loops { opacity: 1; }
+
+/* play affordance */
+.v-tile-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .4);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  opacity: 0;
+  transform: scale(.9);
+  transition: opacity .18s ease, transform .18s var(--vine-ease);
+  pointer-events: none;
+}
+.v-tile-play:before { content: "\25B6"; font-family: var(--vine-font); font-size: 15px; margin-left: 2px; }
+ul.thumbnails li:hover .v-tile-play { opacity: 1; transform: none; }
+
+/* hovered video */
+ul.thumbnails li video.v-tile-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity .2s ease;
+  aspect-ratio: auto;
+}
+ul.thumbnails li video.v-tile-video.is-playing { opacity: 1; }
+
+/* editor's pick badge from the existing markup */
+.pick-badge .label,
+.pick-badge {
+  background: var(--vine-green) !important;
+  color: #fff !important;
+  font-size: 10px !important;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 4px 7px !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* single-column timeline (Your Feed) */
+body.vine-feed-list ul.thumbnails {
+  display: block !important;
+  max-width: var(--vine-timeline-w);
+  margin: 0 auto !important;
+}
+body.vine-feed-list ul.thumbnails > li {
+  margin: 0 0 20px !important;
+  padding: 0 0 12px;
+  border-radius: var(--vine-radius);
+}
+body.vine-feed-list ul.thumbnails a.thumbnail { border-radius: var(--vine-radius) var(--vine-radius) 0 0; }
+body.vine-feed-list ul.thumbnails > li > div { padding: 12px 16px 0; }
+body.vine-feed-list ul.thumbnails > li > div > p.clamp-3 {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--vine-ink);
+  max-height: none;
+  -webkit-line-clamp: 3;
+}
+body.vine-feed-list ul.thumbnails > li > div > p a { font-size: 13px; }
+body.vine-feed-list ul.thumbnails > li > div > p:last-child {
+  display: flex;
+  gap: 18px;
+  padding-top: 2px;
+  color: var(--vine-faint);
+}
+body.vine-feed-list ul.thumbnails > li > div > p:last-child span { display: inline-flex; align-items: center; gap: 5px; }
+body.vine-feed-list ul.thumbnails > li > div > p:last-child i { font-size: 16px; }
+body.vine-feed-list .v-tile-play { display: none; }
+
+/* page widths: feed column 535, listing grids 960 (3 x 300 + 2 x 30) */
+body.vine-feed-list .vine-shell { max-width: 535px; }
+body.vine-listing .vine-shell,
+body.vine-profile .vine-shell { max-width: 960px !important; }
+body.vine-feed-list .vine-shell > h2,
+body.vine-listing .vine-shell > h2,
+body.vine-listing .vine-shell > .main-content > h2 {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+body.vine-feed-list ul.nav.nav-pills { margin-bottom: 18px !important; }
+
+/* --------------------------------------------------------------------------
+   6. Post permalink — 535px card centred on the canvas
+   -------------------------------------------------------------------------- */
+
+.vine-post .row-fluid {
+  display: block;
+  width: 100%;
+  max-width: var(--vine-timeline-w);
+  box-sizing: border-box;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--vine-radius) var(--vine-radius) 0 0;
+  overflow: hidden;
+}
+.vine-post .row-fluid > [class*="span"] {
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  min-height: 0;
+}
+.vine-post .row-fluid > [class*="span"]:first-child { line-height: 0; background: #000; }
+.vine-post .row-fluid video {
+  width: 100% !important;
+  height: auto !important;
+  display: block;
+  background: #000;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+.vine-post .row-fluid > [class*="span"]:last-child { padding: 16px 20px 18px; }
+
+.vine-post .main-content { margin: 0 !important; }
+.vine-post #comments,
+.vine-post .vine-comments {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: var(--vine-timeline-w);
+  margin: 0 auto 30px !important;
+  background: #fff;
+  border-radius: 0 0 var(--vine-radius) var(--vine-radius);
+  border-top: 1px solid var(--vine-line) !important;
+  padding: 16px 20px 4px !important;
+}
+
+/* author row */
+.vine-post .media { margin: 0 0 10px; display: flex; align-items: center; }
+.vine-post .media .media-body { flex: 1 1 auto; min-width: 0; }
+.vine-post .media strong { font-size: 14px; color: var(--vine-ink); font-weight: 700; }
+.vine-post .media-object {
+  width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+  border: 0 !important; box-shadow: none !important;
+  margin-right: 10px;
+}
+
+.vine-post .row-fluid > [class*="span"]:last-child > p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vine-ink);
+  margin-bottom: 10px;
+  word-wrap: break-word;
+}
+.vine-post .row-fluid > [class*="span"]:last-child > p a { color: var(--vine-green); }
+.vine-post .row-fluid > [class*="span"]:last-child > p small { color: var(--vine-muted); font-size: 12px; }
+
+/* action bar */
+.vine-post .btn-group {
+  display: flex !important;
+  gap: 20px;
+  margin: 6px 0 12px;
+  white-space: normal;
+}
+.vine-post .btn-group .btn,
+.vine-post .btn-group > .btn:first-child,
+.vine-post .btn-group > .btn:last-child {
+  float: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 22px;
+  padding: 0;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  color: var(--vine-faint) !important;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .029em;
+  line-height: 22px;
+  cursor: pointer;
+  text-shadow: none !important;
+  opacity: 1;
+}
+.vine-post .btn-group .btn i,
+.vine-post .btn-group .btn [class^="v-i-"] { font-size: 21px; }
+.vine-post .btn-group .btn:hover { color: var(--vine-green) !important; }
+.vine-post .btn-group .btn.is-active,
+.vine-post .btn-group .btn.active { color: var(--vine-green) !important; }
+.vine-post .btn-group .btn[disabled] { opacity: 1; cursor: default; }
+.vine-post .btn-group .btn[disabled]:hover { color: var(--vine-faint) !important; }
+
+.vine-post .row-fluid > [class*="span"]:last-child > small {
+  display: block;
+  color: var(--vine-muted);
+  font-size: 11px;
+  margin-bottom: 10px;
+  letter-spacing: .029em;
+}
+.vine-post .row-fluid > [class*="span"]:last-child > small a { color: var(--vine-green); }
+.vine-post .muted, .vine-post .text-muted { color: var(--vine-muted) !important; }
+.vine-post .muted small, .vine-post small.muted { color: var(--vine-muted); font-size: 11px; }
+
+/* comments */
+.vine-post #comments h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vine-ink);
+  margin: 0 0 14px;
+  letter-spacing: .029em;
+}
+.vine-post #comments .media { margin-bottom: 16px; align-items: flex-start; }
+.vine-post #comments .media-object {
+  width: 32px; height: 32px; border-radius: 50%;
+  object-fit: cover; margin-right: 10px; border: 0 !important;
+}
+.vine-post #comments .media-body {
+  font-size: 13px;
+  color: var(--vine-ink);
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+.vine-post #comments .media-body > a { font-weight: 700; color: var(--vine-ink); margin-right: 5px; }
+.vine-post #comments .media-body > a:hover { color: var(--vine-green); }
+.vine-post #comments .media-body .muted { margin-top: 3px; color: var(--vine-muted) !important; font-size: 11px; }
+
+/* --------------------------------------------------------------------------
+   7. Profile — 218px colour header, circular avatar, tabbed grid
+   -------------------------------------------------------------------------- */
+
+.vine-profile-head {
+  position: relative;
+  margin: -26px 0 0;
+  padding: 44px 20px 0;
+  border-radius: var(--vine-radius) var(--vine-radius) 0 0;
+  background: linear-gradient(180deg, #00c895 0%, #00bf8f 55%, #00b286 100%) !important;
+  color: #fff;
+  text-align: center;
+  border-radius: 0;
+  overflow: hidden;
+}
+.vine-profile-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .16), rgba(0, 0, 0, .3)), radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+}
+.vine-profile-head .v-cover {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(30px) saturate(1.6) brightness(.9);
+  transform: scale(1.2);
+  opacity: .32;
+  mix-blend-mode: multiply;
+}
+.vine-profile-head > * { position: relative; }
+
+.vine-profile-head img.img-polaroid,
+.vine-profile-head .v-avatar {
+  width: 120px !important;
+  height: 120px !important;
+  border-radius: 50% !important;
+  border: 4px solid rgba(255, 255, 255, .9) !important;
+  padding: 0 !important;
+  object-fit: cover;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .18) !important;
+  background: #fff;
+  display: inline-block;
+}
+.vine-profile-head h2,
+.vine-profile-head h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #fff;
+  margin: 14px 0 6px;
+  letter-spacing: -.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .3);
+}
+.vine-profile-head p {
+  max-width: 440px;
+  margin: 0 auto 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .95);
+}
+.vine-profile-head p small,
+.vine-profile-head p .muted { color: rgba(255, 255, 255, .8) !important; }
+.vine-profile-head p a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .4); }
+
+.vine-profile-head .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 130px;
+  height: 34px;
+  margin: 6px 0 0;
+  padding: 0 18px;
+  border: 1px solid #fff;
+  border-radius: 17px;
+  background: #fff;
+  color: var(--vine-green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .029em;
+  box-shadow: none;
+  text-shadow: none;
+  cursor: pointer;
+  transition: background .15s ease, color .15s ease;
+}
+.vine-profile-head .btn:hover { background: rgba(255, 255, 255, .85); color: var(--vine-green-dark); }
+.vine-profile-head .btn[disabled] { opacity: .85; cursor: default; }
+.vine-profile-head .btn.is-following { background: transparent; color: #fff; }
+.vine-profile-head .btn.is-following:hover { background: rgba(0, 0, 0, .16); color: #fff; }
+
+.vine-profile-head h4 {
+  display: flex;
+  gap: 26px;
+  justify-content: center;
+  margin: 20px 0 0;
+  padding: 14px 0 12px;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, .8);
+  letter-spacing: .029em;
+}
+.vine-profile-head h4 span { display: inline-flex; align-items: baseline; gap: 5px; }
+.vine-profile-head h4 b { color: #fff; font-size: 15px; font-weight: 700; }
+.vine-profile-head h4 a { color: inherit; }
+.vine-profile-head h4 a:hover { color: #fff; }
+
+.vine-profile-body { margin-top: 26px; }
+.vine-profile-body h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vine-muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+/* --------------------------------------------------------------------------
+   8. Tabs, search, buttons, forms, pagination
+   -------------------------------------------------------------------------- */
+
+ul.nav.nav-pills {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 0 0 20px !important;
+  padding: 0;
+  border-bottom: 1px solid var(--vine-line);
+  float: none;
+}
+ul.nav.nav-pills::before, ul.nav.nav-pills::after { display: none !important; content: none !important; }
+ul.nav.nav-pills > li { float: none !important; margin: 0 !important; }
+ul.nav.nav-pills > li > a {
+  display: block;
+  padding: 10px 0 11px;
+  margin: 0 0 -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none !important;
+  color: var(--vine-muted);
+  font-size: 13px;
+  letter-spacing: .029em;
+  line-height: 1;
+  transition: color .15s ease, border-color .15s ease;
+}
+ul.nav.nav-pills > li > a:hover { color: var(--vine-ink); background: none; }
+ul.nav.nav-pills > li.active > a,
+ul.nav.nav-pills > li.active > a:hover {
+  color: var(--vine-ink);
+  background: none;
+  border-bottom-color: var(--vine-ink);
+  font-weight: 700;
+}
+
+/* generic forms */
+input[type="text"], input[type="search"], input[type="email"], input[type="password"],
+input[type="url"], input[type="number"], textarea, select {
+  font-family: var(--vine-font);
+}
+.vine-shell input[type="text"]:not(.v-skip),
+.vine-shell input[type="search"]:not(.v-skip),
+.vine-shell input[type="email"]:not(.v-skip),
+.vine-shell input[type="password"]:not(.v-skip),
+.vine-shell input[type="url"]:not(.v-skip),
+.vine-shell textarea {
+  width: 100%;
+  max-width: 100%;
+  height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--vine-line);
+  border-radius: var(--vine-radius);
+  background: #fff;
+  color: var(--vine-ink);
+  font-size: 14px;
+  box-sizing: border-box;
+  box-shadow: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.vine-shell textarea { height: auto; min-height: 90px; resize: vertical; }
+.vine-shell input:focus, .vine-shell textarea:focus {
+  outline: 0;
+  border-color: var(--vine-green);
+  box-shadow: 0 0 0 3px rgba(0, 191, 143, .12);
+}
+.vine-shell label { font-size: 12px; color: var(--vine-muted); letter-spacing: .029em; }
+
+/* Vine buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 16px;
+  border: 1px solid var(--vine-line);
+  border-radius: 17px;
+  background: #fff;
+  color: var(--vine-ink);
+  font-family: var(--vine-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .029em;
+  line-height: 32px;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+  transition: background .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.btn:hover, .btn:focus {
+  background: var(--vine-canvas);
+  color: var(--vine-ink);
+  border-color: #d8d8d8;
+  outline: 0;
+}
+.btn-primary {
+  background: var(--vine-green) !important;
+  border-color: var(--vine-green) !important;
+  color: #fff !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background: var(--vine-green-hover) !important;
+  border-color: var(--vine-green-hover) !important;
+  color: #fff !important;
+}
+.btn-inverse {
+  background: var(--vine-ink) !important;
+  border-color: var(--vine-ink) !important;
+  color: #fff !important;
+}
+.btn-inverse:hover { background: #2f2f2f !important; border-color: #2f2f2f !important; }
+.btn-link { border-color: transparent; background: none; color: var(--vine-green); padding: 0 4px; height: auto; line-height: inherit; }
+.btn-link:hover { background: none; color: var(--vine-green-hover); }
+.btn[disabled], .btn.disabled { opacity: .5; cursor: default; }
+.btn-mini { height: 26px; padding: 0 12px; font-size: 11px; border-radius: 13px; line-height: 24px; }
+.btn-large { height: 40px; padding: 0 22px; font-size: 14px; border-radius: 20px; line-height: 38px; }
+
+/* search page */
+.vine-search-form { display: flex; gap: 10px; align-items: center; margin: 0 0 20px; }
+.vine-search-form input[type="text"] { flex: 1 1 auto; height: 42px; border-radius: 21px; padding: 10px 18px; font-size: 15px; }
+.vine-search-form .btn { height: 42px; border-radius: 21px; padding: 0 24px; line-height: 40px; }
+
+/* pagination */
+.pagination { display: flex; justify-content: center; gap: 6px; margin: 26px 0 0; flex-wrap: wrap; }
+.pagination ul, .pagination > ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; box-shadow: none; }
+.pagination ul > li > a,
+.pagination ul > li > span,
+.pagination > li > a,
+.pagination > li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--vine-line) !important;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--vine-ink);
+  font-size: 12px;
+  letter-spacing: .029em;
+}
+.pagination ul > li > a:hover, .pagination > li > a:hover { background: var(--vine-canvas); color: var(--vine-green); }
+.pagination ul > .active > a,
+.pagination ul > .active > span,
+.pagination > .active > a { background: var(--vine-ink); border-color: var(--vine-ink) !important; color: #fff; }
+.pagination ul > .disabled > a, .pagination ul > .disabled > span { opacity: .4; }
+.pagination li { float: none !important; }
+.pagination ul { float: none !important; }
+
+/* --------------------------------------------------------------------------
+   9. Sidebar / editorial panels
+   -------------------------------------------------------------------------- */
+
+.vine-side-card { background: #fff; border-radius: var(--vine-radius); padding: 18px; margin-bottom: 16px; }
+.vine-side-card h5 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--vine-muted);
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+.vine-side-card p { font-size: 12px; color: var(--vine-muted); line-height: 1.5; margin: 0; }
+.vine-side-card a { color: var(--vine-green); }
+
+.vine-tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.vine-tag-list a {
+  display: inline-block;
+  padding: 5px 11px;
+  border-radius: 14px;
+  background: var(--vine-canvas);
+  color: var(--vine-ink);
+  font-size: 12px;
+  letter-spacing: .029em;
+}
+.vine-tag-list a:hover { background: var(--vine-green); color: #fff; }
+
+/* --------------------------------------------------------------------------
+   10. Modals (followers / following in the original markup)
+   -------------------------------------------------------------------------- */
+
+.modal {
+  border: 0 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .3) !important;
+  background: #fff !important;
+}
+.modal-header { padding: 16px 20px 10px; border-bottom: 0; }
+.modal-header h3 { font-size: 16px; font-weight: 700; margin: 0; }
+.modal-header .close {
+  font-size: 20px;
+  opacity: .35;
+  color: var(--vine-ink);
+  text-shadow: none;
+  font-weight: 400;
+}
+.modal-header .close:hover { opacity: 1; }
+.modal-body { padding: 4px 20px 20px; max-height: 62vh; overflow-y: auto; }
+.modal-body .media { display: flex; align-items: center; padding: 8px 0; margin: 0; border-bottom: 1px solid #f2f1f2; }
+.modal-body .media:last-child { border-bottom: 0; }
+.modal-body .media-object { width: 38px !important; height: 38px !important; border-radius: 50%; object-fit: cover; margin-right: 10px; border: 0 !important; }
+.modal-body .media-body { font-size: 13px; }
+.modal-body .media-body a { color: var(--vine-ink); font-weight: 700; }
+.modal-body .media-body a:hover { color: var(--vine-green); }
+.modal-body .media-body .muted { color: var(--vine-muted); }
+.modal-backdrop { background: #000; }
+.modal-backdrop.fade.in { opacity: .5; }
+.modal-footer { padding: 12px 20px 16px; border-top: 0; background: none; box-shadow: none; }
+
+/* --------------------------------------------------------------------------
+   11. Footer
+   -------------------------------------------------------------------------- */
+
+footer, .vine-footer {
+  margin: 40px auto 0;
+  padding: 24px 20px 40px;
+  color: var(--vine-muted);
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: .029em;
+  line-height: 1.7;
+}
+footer p { margin: 0 0 4px; }
+footer b { font-weight: 700; color: var(--vine-ink); }
+footer a { color: var(--vine-muted); }
+footer a:hover { color: var(--vine-green); }
+
+/* --------------------------------------------------------------------------
+   12. Loading + motion
+   -------------------------------------------------------------------------- */
+
+.vine-spinner {
+  width: 22px; height: 22px;
+  border: 2px solid rgba(0, 0, 0, .1);
+  border-top-color: var(--vine-green);
+  border-radius: 50%;
+  animation: vine-spin .7s linear infinite;
+  margin: 30px auto;
+}
+@keyframes vine-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* --------------------------------------------------------------------------
+   13. Responsive — the five required breakpoints
+   -------------------------------------------------------------------------- */
+
+/* A. Large PC — 1440px and above */
+@media (min-width: 1440px) {
+  .vine-shell { max-width: 1010px; padding-left: 0; padding-right: 0; }
+  .vine-shell--wide { max-width: 1220px; }
+  ul.thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 30px !important; }
+  .vine-feed-list ul.thumbnails { max-width: var(--vine-timeline-w); }
+  .vine-header .v-search input[type="search"],
+  .vine-header .v-search input[type="text"] { width: 190px; }
+  .vine-profile-head { padding-top: 52px; }
+}
+
+/* B. Standard PC / laptop — 1024px to 1439px */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .vine-shell { max-width: 940px; padding: 24px 20px 50px; }
+  .vine-shell--wide { max-width: 1100px; }
+  ul.thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 30px !important; }
+  .vine-columns { gap: 28px; }
+  .vine-col-side { flex-basis: 250px; width: 250px; }
+  .vine-header .v-search { right: 122px; }
+  .vine-header .v-search input[type="search"],
+  .vine-header .v-search input[type="text"] { width: 160px; }
+  .vine-header .v-search input:focus { width: 180px; }
+}
+
+/* C. Small laptop / tablet landscape — 768px to 1023px */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .vine-shell { max-width: 744px; padding: 20px 16px 44px; }
+  .vine-shell--wide { max-width: 760px; }
+  ul.thumbnails { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+  .vine-columns { display: block; }
+  .vine-col-main { max-width: 100%; }
+  .vine-col-side { display: none; }
+  .vine-header .v-rail { left: 14px; gap: 16px; }
+  .vine-header .v-search { right: 122px; }
+  .vine-header .v-search input[type="search"],
+  .vine-header .v-search input[type="text"] { width: 136px; padding-right: 26px; }
+  .vine-header .v-search input:focus { width: 150px; }
+  body.vine-tablet .vine-header .v-account .v-login-link { display: none; }
+  .vine-post .row-fluid { max-width: 535px; }
+  .vine-profile-head { margin: -20px 0 0; }
+  .vine-profile-head h2 { font-size: 26px; }
+}
+
+/* D. Mobile — 480px to 767px */
+@media (min-width: 480px) and (max-width: 767px) {
+  .vine-shell { max-width: 100%; padding: 14px 0 40px; }
+  body.vine-listing .vine-shell,
+  body.vine-profile .vine-shell { max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+  ul.thumbnails { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px !important; }
+  .vine-feed-list ul.thumbnails { max-width: 100%; }
+  .vine-feed-list ul.thumbnails > li { border-radius: 0; margin-bottom: 10px !important; }
+  .vine-columns { display: block; }
+  .vine-col-side { display: none; }
+  .main-content { margin-bottom: 16px !important; }
+  .vine-panel { border-radius: 0; padding: 16px; }
+  .vine-post .row-fluid,
+  .vine-post #comments { max-width: 100%; }
+  .vine-post .row-fluid video { aspect-ratio: 1 / 1; }
+  .vine-profile-head { margin: -14px 0 0; border-radius: 0; }
+  .vine-profile-head img.img-polaroid,
+  .vine-profile-head .v-avatar { width: 92px !important; height: 92px !important; }
+  .vine-profile-head h2 { font-size: 23px; }
+  .vine-profile-head h4 { gap: 18px; padding: 12px 0 10px; }
+  ul.nav.nav-pills { gap: 20px; padding: 0 16px; margin-bottom: 14px !important; }
+  .vine-section-title { padding: 0 16px; }
+  .vine-profile-body { padding: 0 16px; }
+  .vine-profile-body ul.thumbnails { margin: 0 -16px !important; }
+  footer { font-size: 10px; }
+  .vine-header .v-search input[type="search"],
+  .vine-header .v-search input[type="text"] { width: 120px; }
+}
+
+/* E. Small mobile — below 480px */
+@media (max-width: 479px) {
+  .vine-shell { padding: 12px 0 34px; }
+  body.vine-listing .vine-shell,
+  body.vine-profile .vine-shell { max-width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; }
+  ul.thumbnails { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 2px !important; }
+  .vine-feed-list ul.thumbnails > li { border-radius: 0; margin-bottom: 8px !important; }
+  .vine-columns { display: block; }
+  .vine-col-side { display: none; }
+  .main-content { margin-bottom: 12px !important; }
+  .vine-panel { border-radius: 0; padding: 14px; }
+  .vine-post .row-fluid,
+  .vine-post #comments { max-width: 100%; }
+  .vine-post .row-fluid video { aspect-ratio: 1 / 1; }
+  .vine-post .row-fluid > [class*="span"]:last-child { padding: 14px 14px 16px; }
+  .vine-post #comments { padding: 14px 14px 4px !important; }
+  .vine-profile-head { margin: -12px 0 0; padding: 32px 14px 0; }
+  .vine-profile-head img.img-polaroid,
+  .vine-profile-head .v-avatar { width: 84px !important; height: 84px !important; }
+  .vine-profile-head h2 { font-size: 21px; margin: 12px 0 4px; }
+  .vine-profile-head h4 { gap: 14px; font-size: 11px; }
+  .vine-profile-head h4 b { font-size: 14px; }
+  ul.nav.nav-pills { gap: 16px; padding: 0 14px; margin-bottom: 12px !important; }
+  ul.nav.nav-pills > li > a { font-size: 12px; }
+  .vine-section-title { padding: 0 14px; margin-bottom: 12px; }
+  .vine-section-title h2 { font-size: 16px; }
+  .vine-profile-body { padding: 0 14px; }
+  .vine-profile-body ul.thumbnails { margin: 0 -14px !important; }
+  .vine-search-form { flex-wrap: nowrap; padding: 0 14px; }
+  .vine-search-form input[type="text"] { height: 38px; font-size: 14px; }
+  .vine-search-form .btn { height: 38px; padding: 0 16px; line-height: 36px; }
+  .vine-header .v-search input[type="search"],
+  .vine-header .v-search input[type="text"] { width: 100%; }
+  footer { font-size: 10px; padding: 20px 14px 32px; }
+  .pagination ul > li > a, .pagination > li > a { min-width: 30px; height: 30px; border-radius: 15px; }
+  .modal { width: 92% !important; margin: 10% auto 0 !important; }
+}
+
+/* Print: drop the chrome */
+@media print {
+  .vine-header, .vine-drawer, .vine-menu, .vine-login-panel, footer { display: none !important; }
+  body { background: #fff !important; padding-top: 0 !important; }
+}
+
+/* --------------------------------------------------------------------------
+   14. Content pages — Downloads, FAQ, Rules, Apply to Join
+   -------------------------------------------------------------------------- */
+
+body.vine-content .vine-shell { max-width: 820px; padding: 22px 24px 50px; }
+
+body.vine-content .vine-tabs { margin: 0 0 28px !important; gap: 22px; }
+body.vine-content .vine-tabs > li > a { text-transform: none; font-size: 13px; letter-spacing: .029em; }
+
+body.vine-content .main-content { margin: 0 0 30px !important; }
+body.vine-content .main-content > h2 { font-size: 27px; font-weight: 500; margin: 0 0 16px; }
+body.vine-content .main-content > h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--vine-line);
+}
+body.vine-content .main-content > h4 {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.8;
+  margin: 14px 0 6px;
+}
+body.vine-content .main-content p,
+body.vine-content .main-content li { font-size: 14px; line-height: 1.65; color: var(--vine-ink); }
+body.vine-content .main-content > p { max-width: 70ch; }
+body.vine-content .main-content > ul,
+body.vine-content .main-content > ol { max-width: 70ch; padding-left: 20px; margin: 0 0 16px; }
+body.vine-content .main-content li { margin: 0 0 8px; }
+body.vine-content .main-content li > ul { margin: 8px 0 0; padding-left: 18px; }
+body.vine-content .main-content li > ul > li { margin-bottom: 4px; }
+body.vine-content .main-content small { font-size: 11px; color: var(--vine-muted); }
+body.vine-content .main-content > small { display: block; margin: -2px 0 14px; }
+
+body.vine-content code {
+  padding: 1px 5px;
+  border: 1px solid var(--vine-line);
+  border-radius: 3px;
+  background: #fff;
+  color: var(--vine-ink);
+  font-family: Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  white-space: nowrap;
+}
+body.vine-content pre {
+  padding: 12px 14px;
+  border: 1px solid var(--vine-line);
+  border-radius: var(--vine-radius);
+  background: var(--vine-canvas);
+  color: var(--vine-ink);
+  font-family: Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 12px;
+  overflow-x: auto;
+}
+body.vine-content pre strong { color: var(--vine-ink); }
+body.vine-content .copypaste { color: var(--vine-red); }
+
+body.vine-content .alert {
+  padding: 13px 16px;
+  border: 1px solid var(--vine-line);
+  border-left: 3px solid var(--vine-blue);
+  border-radius: var(--vine-radius);
+  background: #fff;
+  color: var(--vine-ink);
+  text-shadow: none;
+  font-size: 13px;
+}
+body.vine-content .alert b { font-weight: 700; }
+
+body.vine-content .btn-mini { vertical-align: middle; margin: 2px 4px 2px 0; }
+body.vine-content .btn-success,
+body.vine-content .btn-success:hover {
+  background: var(--vine-green) !important;
+  border-color: var(--vine-green) !important;
+  color: #fff !important;
+}
+body.vine-content .btn-large { height: 42px; border-radius: 21px; line-height: 40px; font-size: 14px; }
+
+body.vine-content label { display: block; margin: 12px 0 5px; }
+body.vine-content input[type="date"],
+body.vine-content input[type="number"],
+body.vine-content select {
+  width: 100%;
+  max-width: 100%;
+  height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--vine-line);
+  border-radius: var(--vine-radius);
+  background: #fff;
+  color: var(--vine-ink);
+  font-family: var(--vine-font);
+  font-size: 14px;
+  box-sizing: border-box;
+}
+body.vine-content .form-inline input { display: inline-block; width: auto; min-width: 200px; max-width: 100%; margin: 0 8px 8px 0; }
+body.vine-content fieldset[disabled] { opacity: .6; }
+body.vine-content .row { margin-left: 0 !important; }
+body.vine-content .row > [class*="span"] { float: none !important; width: 100% !important; margin-left: 0 !important; }
+
+body.vine-content .verification-picker .tab-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+body.vine-content .verification-picker .toggle-tab {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: auto;
+  padding: 12px 18px;
+  border-radius: 18px;
+  line-height: 1.4;
+  text-align: left;
+}
+body.vine-content .verification-picker .toggle-tab .muted { margin-top: 2px; }
+
+body.vine-content .container > footer { max-width: 820px; margin: 0 auto; }
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  body.vine-content .vine-shell { padding: 18px 20px 42px; }
+}
+
+@media (max-width: 767px) {
+  body.vine-content .vine-shell { padding: 12px 16px 36px; max-width: 100%; }
+  body.vine-content .vine-tabs { gap: 18px; padding: 0 !important; margin-bottom: 20px !important; }
+  body.vine-content .main-content > h2 { font-size: 23px; }
+  body.vine-content .main-content > h4 { font-size: 13px; }
+}
+
+@media (max-width: 479px) {
+  body.vine-content .vine-shell { padding: 10px 14px 30px; }
+  body.vine-content .vine-tabs { gap: 14px; padding: 0 !important; margin-bottom: 16px !important; }
+  body.vine-content .vine-tabs > li > a { font-size: 12px; }
+  body.vine-content .main-content > h2 { font-size: 21px; }
+  body.vine-content .form-inline input { min-width: 0; width: 100%; margin-right: 0; }
+  body.vine-content .form-inline .btn { width: 100%; }
+}
